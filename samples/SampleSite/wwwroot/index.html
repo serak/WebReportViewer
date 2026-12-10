@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebReportViewer sample</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr / 260px 1fr; font: 14px system-ui, sans-serif; color: #1f2937; }
+    header { grid-column: 1 / -1; padding: 10px 16px; border-bottom: 1px solid #d1d5db; display: flex; gap: 16px; align-items: baseline; }
+    header h1 { margin: 0; font-size: 16px; }
+    #engine { font-size: 13px; color: #6b7280; }
+    #engine.down { color: #b91c1c; }
+    nav { overflow: auto; border-right: 1px solid #d1d5db; padding: 8px; }
+    nav button { display: block; width: 100%; padding: 6px 8px; text-align: left; border: 0; border-radius: 4px; background: none; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+    nav button:hover { background: #f3f4f6; }
+    nav button[aria-current="true"] { background: #dbeafe; }
+    nav p { margin: 8px; color: #6b7280; }
+    rpt-viewer { height: 100%; border-width: 0; }
+  </style>
+  <script type="module" src="/rpt-viewer/assets/rpt-viewer.js"></script>
+</head>
+<body>
+  <header>
+    <h1>WebReportViewer sample</h1>
+    <span id="engine">Checking the report engine…</span>
+  </header>
+  <nav id="reports" aria-label="Reports"></nav>
+  <rpt-viewer id="viewer"></rpt-viewer>
+
+  <script type="module">
+    const viewer = document.getElementById('viewer');
+    const list = document.getElementById('reports');
+    const engine = document.getElementById('engine');
+
+    const status = await (await fetch('/api/engine')).json();
+    engine.textContent = status.available
+      ? `Engine ready (${status.mode}${status.runtimeVersion ? ', runtime ' + status.runtimeVersion : ''})`
+      : `Engine not available: ${status.message}`;
+    engine.classList.toggle('down', !status.available);
+
+    const reports = await (await fetch('/api/reports')).json();
+    if (!reports.length) {
+      list.append(Object.assign(document.createElement('p'), { textContent: 'No reports yet. Copy .rpt files into the Reports folder of the sample.' }));
+    }
+    for (const name of reports) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name.replace(/\.rpt$/i, '') });
+      button.addEventListener('click', () => {
+        for (const other of list.querySelectorAll('button')) other.removeAttribute('aria-current');
+        button.setAttribute('aria-current', 'true');
+        viewer.setAttribute('report', name);
+      });
+      list.append(button);
+    }
+    list.querySelector('button')?.click();
+  </script>
+</body>
+</html>

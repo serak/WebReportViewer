@@ -1,0 +1,10 @@
+<Project>
+  <!-- Copies the Crystal worker process next to the application that references the package. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\rptworker\**\*"
+          Link="rptworker\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+</Project>

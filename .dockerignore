@@ -1,0 +1,13 @@
+# Keep the build context small: sources only.
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/node_modules/
+**/TestResults/
+.git/
+artifacts/
+docs/
+*.md
+!samples/SampleSite/Reports/README.md

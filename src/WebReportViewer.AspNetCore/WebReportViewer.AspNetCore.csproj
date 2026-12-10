@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WebReportViewer</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>WebReportViewer.AspNetCore</PackageId>
+    <Description>Embed Crystal Reports (.rpt) in ASP.NET Core sites: a browser viewer component plus the endpoints that render reports, natively (PDF, any OS) or through the SAP Crystal Reports runtime.</Description>
+    <PackageTags>crystal-reports;rpt;report-viewer;aspnetcore</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <InternalsVisibleTo Include="WebReportViewer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebReportViewer.RptFormat\WebReportViewer.RptFormat.csproj" />
+    <!-- The native engine's default connection: ODBC, as Crystal's reports usually use a DSN. -->
+    <PackageReference Include="System.Data.Odbc" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="assets\**\*" />
+    <EmbeddedResource Include="assets\**\*" LogicalName="assets/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="build\WebReportViewer.AspNetCore.targets" Pack="true" PackagePath="buildTransitive\" />
+  </ItemGroup>
+
+  <!--
+    RptWorker.exe (.NET Framework 4.8) hosts the Crystal engine. On Windows the Worker project is
+    built here, once per bitness. Elsewhere (Linux, macOS) that project cannot build, so the
+    prebuilt copies committed under tools/rptworker are used instead: the library then still builds
+    and packs, and such sites render through a render node. To refresh the prebuilt copies, build
+    the Worker on Windows in Release for x64 and x86 and copy bin/Release/x64 and x86 to
+    tools/rptworker/.
+  -->
+  <PropertyGroup>
+    <WorkerProject>$(MSBuildThisFileDirectory)..\WebReportViewer.Worker\WebReportViewer.Worker.csproj</WorkerProject>
+    <RptWorkerRoot Condition="'$(OS)' == 'Windows_NT'">$(MSBuildThisFileDirectory)..\WebReportViewer.Worker\bin\$(Configuration)\</RptWorkerRoot>
+    <RptWorkerRoot Condition="'$(OS)' != 'Windows_NT'">$(MSBuildThisFileDirectory)tools\rptworker\</RptWorkerRoot>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <ProjectReference Include="$(WorkerProject)" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" UndefineProperties="TargetFramework;RuntimeIdentifier;SelfContained" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="BuildRptWorkers" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveProjectReferences" Condition="'$(OS)' == 'Windows_NT'">
+    <!-- Both builds are explicit: nothing may depend on how a restore elsewhere set WorkerArch. -->
+    <MSBuild Projects="$(WorkerProject)" Targets="Build" Properties="Configuration=$(Configuration);WorkerArch=x64" RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained" />
+    <MSBuild Projects="$(WorkerProject)" Targets="Build" Properties="Configuration=$(Configuration);WorkerArch=x86" RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained" />
+  </Target>
+
+  <ItemGroup>
+    <None Include="$(RptWorkerRoot)x64\RptWorker.exe" Link="rptworker\x64\RptWorker.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="tools\rptworker\x64\" />
+    <None Include="$(RptWorkerRoot)x64\RptWorker.exe.config" Link="rptworker\x64\RptWorker.exe.config" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="tools\rptworker\x64\" />
+    <None Include="$(RptWorkerRoot)x86\RptWorker.exe" Link="rptworker\x86\RptWorker.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="tools\rptworker\x86\" />
+    <None Include="$(RptWorkerRoot)x86\RptWorker.exe.config" Link="rptworker\x86\RptWorker.exe.config" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="tools\rptworker\x86\" />
+  </ItemGroup>
+
+</Project>

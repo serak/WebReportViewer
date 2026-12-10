@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RptWorker.exe: a .NET Framework 4.8 process that hosts the SAP Crystal Reports engine.
+    The engine is bitness-specific, so this project is built twice (WorkerArch=x64 and x86)
+    by WebReportViewer.AspNetCore, which picks the flavor matching the installed runtime.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RptWorker</AssemblyName>
+    <RootNamespace>WebReportViewer.Worker</RootNamespace>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <WorkerArch Condition="'$(WorkerArch)' != 'x86'">x64</WorkerArch>
+    <PlatformTarget>$(WorkerArch)</PlatformTarget>
+    <!-- Both listed so a single restore serves both builds. -->
+    <RuntimeIdentifiers>win-x64;win-x86</RuntimeIdentifiers>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\$(WorkerArch)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\$(WorkerArch)\</IntermediateOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!--
+      Compile-time reference only. The Crystal assemblies are never copied to the output:
+      at run time they are loaded from the GAC, where the SAP Crystal Reports runtime installs them.
+    -->
+    <PackageReference Include="CrystalReports.Engine" Version="13.0.4003" IncludeAssets="compile" PrivateAssets="all" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+</Project>

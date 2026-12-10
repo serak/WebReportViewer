@@ -1,0 +1,16 @@
+# Runs the sample site with the native renderer: http://localhost:8080
+# Put .rpt files (saved with data) in ./samples/SampleSite/Reports, or point the volume elsewhere.
+services:
+  reports:
+    build:
+      context: .
+      dockerfile: samples/SampleSite/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./samples/SampleSite/Reports:/reports:ro
+      # Optional: the TrueType fonts your reports use, embedded in the PDFs.
+      # - ./fonts:/fonts:ro
+    environment:
+      # Date and number patterns for fields set to the Windows default format.
+      LANG: en_US.UTF-8

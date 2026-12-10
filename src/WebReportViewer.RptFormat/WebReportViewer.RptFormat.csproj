@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WebReportViewer.RptFormat</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Reads Crystal Reports (.rpt) files: the OLE2 compound document container and, on top of it, the report format itself.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The rpt-inspect study tool reads the fixed keys and low-level helpers. -->
+    <InternalsVisibleTo Include="rpt-inspect" />
+    <InternalsVisibleTo Include="WebReportViewer.Tests" />
+  </ItemGroup>
+
+</Project>

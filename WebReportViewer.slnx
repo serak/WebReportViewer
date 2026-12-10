@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WebReportViewer.AspNetCore/WebReportViewer.AspNetCore.csproj" />
+    <Project Path="src/WebReportViewer.EngineHost/WebReportViewer.EngineHost.csproj" />
+    <!--
+      WebReportViewer.Worker is deliberately not listed. It is built twice (x64 and x86) by
+      WebReportViewer.AspNetCore, with properties that a solution-level restore would override.
+    -->
+    <Project Path="src/WebReportViewer.RptFormat/WebReportViewer.RptFormat.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleSite/SampleSite.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WebReportViewer.Tests/WebReportViewer.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/RptInspector/RptInspector.csproj" />
+  </Folder>
+</Solution>
