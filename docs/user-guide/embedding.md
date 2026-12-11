@@ -353,7 +353,7 @@ On Linux, add the package's `clidriver/lib` folder (next to your app's DLLs) to
 work the same way, with nothing to install outside the app. The engine picks the parameter
 markers each provider expects.
 
-To try a connection before you write code, run the [demo app](https://github.com/OWNER/WebReportViewer.Demo) with the native
+To try a connection before you write code, run the [demo app](https://github.com/serak/WebReportViewer.Demo) with the native
 renderer and open its **Database** panel: pick a provider, enter a connection string and a password, press
 **Test**, then **Use for reports** and **Fresh data**.
 
@@ -502,7 +502,7 @@ rpt-viewer::part(parameters) { flex-basis: 320px; }
 rpt-viewer::part(viewport) { background: #111827; }
 ```
 
-For a dark theme, set the colour variables to dark values; the [demo app](https://github.com/OWNER/WebReportViewer.Demo)
+For a dark theme, set the colour variables to dark values; the [demo app](https://github.com/serak/WebReportViewer.Demo)
 maps its light and dark themes this way.
 As the viewer gets narrower its toolbar drops its button labels, then the search box, then
 the zoom controls, so it stays on one row.

@@ -90,7 +90,7 @@ dotnet test tests/WebReportViewer.Tests
 
 Everything except the Worker builds and runs on Linux and macOS too.
 
-**The demo app** lives in its own repository, [WebReportViewer.Demo](https://github.com/OWNER/WebReportViewer.Demo): a
+**The demo app** lives in its own repository, [WebReportViewer.Demo](https://github.com/serak/WebReportViewer.Demo): a
 workbench for the viewer and the native renderer with a report library shown as a folder
 tree, report uploads, a Database panel for trying connections (ODBC, IBM Db2, PostgreSQL,
 SQL Server, MySQL/MariaDB, Oracle, SQLite), engine status and an event log. It uses the

@@ -11,7 +11,8 @@ carry the same version, with a `.snupkg` of symbols each.
    repository on GitHub, workflow file `publish.yml`.
 3. In the GitHub repository, **Settings › Secrets and variables › Actions**, add the secret
    `NUGET_USER` with your nuget.org profile name (not your email).
-4. Replace `OWNER` in `Directory.Build.props` (and the README links) with the GitHub owner.
+4. If the repository moves, update `RepositoryUrl` and `PackageProjectUrl` in
+   `Directory.Build.props` and the policy on nuget.org.
 
 ## Each release
 

@@ -6,10 +6,9 @@
     <Copyright>Copyright (c) WebReportViewer contributors</Copyright>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <!-- Set to the GitHub repository before publishing packages. -->
-    <RepositoryUrl>https://github.com/OWNER/WebReportViewer</RepositoryUrl>
+    <RepositoryUrl>https://github.com/serak/WebReportViewer</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/OWNER/WebReportViewer</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/serak/WebReportViewer</PackageProjectUrl>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

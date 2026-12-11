@@ -60,7 +60,7 @@ nothing else depends on it.** The website, the library and the browser component
 The library chooses the engine from configuration: `NativeRptEngine` when you call
 `AddNativeRptEngine()`, otherwise `RemoteRptEngine` when `RptEngineOptions.RemoteUrl` is set,
 otherwise `LocalRptEngine`. You can also register your own `IRptEngine` before calling
-`AddRptViewer`; the tests and the [demo app](https://github.com/OWNER/WebReportViewer.Demo) do this with a fake.
+`AddRptViewer`; the tests and the [demo app](https://github.com/serak/WebReportViewer.Demo) do this with a fake.
 
 ## Why PDF
 
@@ -301,6 +301,6 @@ apply your own policy with `RequireAuthorization()`.
 The suite runs on Linux and macOS as well, where the worker-process tests are skipped. It does
 not need the Crystal runtime and does not exercise Crystal's own rendering.
 
-The [demo app](https://github.com/OWNER/WebReportViewer.Demo) is a workbench site for the browser component (with a fake
+The [demo app](https://github.com/serak/WebReportViewer.Demo) is a workbench site for the browser component (with a fake
 engine) and the native renderer (with real reports), on any machine. How the native renderer was
 checked against Crystal is in [Verification](format/13-verification.md).
