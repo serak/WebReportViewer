@@ -1,12 +1,28 @@
 <Project>
   <PropertyGroup>
+    <!-- The release workflow sets the version from the tag (v0.2.0 -> 0.2.0). -->
     <Version>0.1.0</Version>
-    <Authors>WebReportViewer</Authors>
+    <Authors>WebReportViewer contributors</Authors>
+    <Copyright>Copyright (c) WebReportViewer contributors</Copyright>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <!-- Set to the GitHub repository before publishing packages. -->
     <RepositoryUrl>https://github.com/OWNER/WebReportViewer</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/OWNER/WebReportViewer</PackageProjectUrl>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Debugging into the packages: symbols in a .snupkg next to each .nupkg, and Source Link
+       (built into the SDK) pointing them at the commit on GitHub. -->
+  <PropertyGroup>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

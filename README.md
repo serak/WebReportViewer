@@ -15,6 +15,10 @@ project replaces it with:
   - **SAP's Crystal engine**, on a Windows machine with the Crystal runtime, for exact output,
     table-based database queries and every export format.
 
+```powershell
+dotnet add package WebReportViewer.AspNetCore
+```
+
 ```csharp
 builder.Services.AddNativeRptEngine();
 builder.Services.AddRptViewer(options => options.ExportFormats = ["pdf"]);
@@ -98,6 +102,8 @@ packages this repository builds.
 dotnet pack WebReportViewer.slnx -c Release -o artifacts/packages
 ```
 
+Releases go to nuget.org from GitHub Actions; see [docs/releasing.md](docs/releasing.md).
+
 ## Third-party software
 
 The browser component includes [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0). The SAP
@@ -105,3 +111,10 @@ Crystal Reports runtime is not included and is subject to SAP's licence terms. T
 renderer's understanding of the format builds on work published by
 [Majorsilence.Crystal](https://github.com/majorsilence/majorsilence.crystal) and
 [rpt-rs](https://github.com/MrSrsen/rpt-rs); see [the format docs](docs/format/README.md#acknowledgements).
+
+## Licence
+
+[Mozilla Public License 2.0](LICENSE). You can use the packages in closed-source and commercial
+apps; changes to this library's own files must be shared under the same licence.
+
+WebReportViewer is not affiliated with or endorsed by SAP. Crystal Reports is a trademark of SAP SE.

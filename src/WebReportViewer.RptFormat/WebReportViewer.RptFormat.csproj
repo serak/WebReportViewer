@@ -6,8 +6,14 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Description>Reads Crystal Reports (.rpt) files: the OLE2 compound document container and, on top of it, the report format itself.</Description>
+    <Description>Reads Crystal Reports (.rpt) files in plain .NET, without the Crystal runtime: the OLE2 container, the report definition, its saved data, and a native PDF renderer.</Description>
+    <PackageTags>crystal-reports;rpt;reporting;pdf</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- The rpt-inspect study tool reads the fixed keys and low-level helpers. -->

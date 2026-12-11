@@ -21,7 +21,13 @@ cd MyReports
 
 ## 2. Reference the library
 
-Either reference the project directly:
+Install the package from nuget.org:
+
+```powershell
+dotnet add package WebReportViewer.AspNetCore
+```
+
+or reference the project directly:
 
 ```powershell
 dotnet add reference ..\WebReportViewer\src\WebReportViewer.AspNetCore\WebReportViewer.AspNetCore.csproj
