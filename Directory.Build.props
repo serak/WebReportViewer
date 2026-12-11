@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- The release workflow sets the version from the tag (v0.2.0 -> 0.2.0). -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>WebReportViewer contributors</Authors>
     <Copyright>Copyright (c) WebReportViewer contributors</Copyright>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>

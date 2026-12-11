@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Description>Reads Crystal Reports (.rpt) files in plain .NET, without the Crystal runtime: the OLE2 container, the report definition, its saved data, and a native PDF renderer.</Description>
-    <PackageTags>crystal-reports;rpt;reporting;pdf</PackageTags>
+    <PackageTags>crystal-reports;crystalreports;crystal;rpt;reports;reporting;report;pdf;pdf-generation;net-core;linux;cross-platform</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 

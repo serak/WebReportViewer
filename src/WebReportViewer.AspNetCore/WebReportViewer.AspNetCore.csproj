@@ -9,7 +9,7 @@
 
     <PackageId>WebReportViewer.AspNetCore</PackageId>
     <Description>Embed Crystal Reports (.rpt) in ASP.NET Core sites: a browser viewer component plus the endpoints that render reports, natively (PDF, any OS) or through the SAP Crystal Reports runtime.</Description>
-    <PackageTags>crystal-reports;rpt;report-viewer;aspnetcore</PackageTags>
+    <PackageTags>crystal-reports;crystalreports;crystal;rpt;rpt-viewer;report-viewer;viewer;reports;reporting;report;pdf;aspnetcore;aspnet-core;asp.net-core;net-core;linux;docker</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
