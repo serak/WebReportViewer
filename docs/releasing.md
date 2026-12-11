@@ -28,7 +28,7 @@ pre-release versions (`v0.2.0-preview.1`) to try a release first.
 
 ```powershell
 dotnet pack WebReportViewer.slnx -c Release -p:Version=0.2.0 -o artifacts/packages
-dotnet nuget push "artifacts/packages/*.nupkg" --api-key <key> --source https://api.nuget.org/v3/index.json
+dotnet nuget push "artifacts\packages\*.nupkg" --api-key <key> --source https://api.nuget.org/v3/index.json
 ```
 
 The key comes from nuget.org, **API Keys**; give it push rights for `WebReportViewer.*` only.
